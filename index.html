@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercy Dogo — Hospitality Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clay:    #C4705A;
+      --clay-lt: #E8C4B8;
+      --cream:   #FAF7F3;
+      --linen:   #F0EBE4;
+      --ink:     #1E1916;
+      --muted:   #7A6F69;
+      --rule:    #D6CEC8;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 72px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 110% 50%, rgba(196,112,90,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 9vw, 88px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clay-lt);
+    }
+
+    .hero-summary {
+      max-width: 520px;
+      font-size: 15px;
+      font-weight: 300;
+      color: #C8BFB9;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .hero-contacts a,
+    .hero-contacts span {
+      font-size: 13px;
+      color: var(--clay-lt);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-contacts a:hover { color: #fff; }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding-top: 52px;
+      border-top: 1px solid var(--rule);
+      margin-top: 52px;
+    }
+
+    .section:first-child { margin-top: 0; }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 28px;
+    }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+      flex-shrink: 0;
+    }
+
+    /* ── PERSONAL INFO ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px 40px;
+    }
+
+    .info-item {}
+
+    .info-key {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-val {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .edu-year {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── WORK EXPERIENCE ── */
+    .job { margin-bottom: 44px; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .job-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .job-year {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .job-duties {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-duties li {
+      font-size: 14.5px;
+      padding-left: 18px;
+      position: relative;
+      color: #3D3330;
+    }
+
+    .job-duties li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--clay);
+    }
+
+    /* ── REFERENCES ── */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .ref-card {
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 22px 22px 20px;
+    }
+
+    .ref-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .ref-phone {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 30px 40px;
+      font-size: 11px;
+      color: var(--rule);
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 52px 24px 44px; }
+      .page { padding: 0 24px 60px; }
+      .job-header { flex-direction: column; }
+      .job-meta { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-inner > * {
+        animation: fadeUp 0.6s ease both;
+      }
+      .hero-eyebrow { animation-delay: 0.05s; }
+      .hero h1       { animation-delay: 0.12s; }
+      .hero-summary  { animation-delay: 0.20s; }
+      .hero-contacts { animation-delay: 0.28s; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Curriculum Vitae</p>
+      <h1>Mercy<br /><em>Dogo</em></h1>
+      <p class="hero-summary">
+        Dedicated hospitality professional with experience in food preparation, kitchen management, housekeeping, and guest service. Committed to high hygiene standards, quality meals, and excellent guest comfort.
+      </p>
+      <div class="hero-contacts">
+        <a href="tel:08145616044">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          08145616044
+        </a>
+        <a href="mailto:Mercydogo759@gmail.com">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          Mercydogo759@gmail.com
+        </a>
+        <span>
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          Gidan Gyara, Kachia LGA, Kaduna State
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <main class="page">
+
+    <!-- CORE SKILLS -->
+    <section class="section">
+      <p class="section-label">Core Skills</p>
+      <div class="skills-grid">
+        <div class="skill-pill"><span class="skill-dot"></span>Food preparation &amp; cooking</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Kitchen hygiene &amp; safety</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Housekeeping &amp; room maintenance</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Customer service &amp; guest relations</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Inventory &amp; supplies management</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Teamwork &amp; communication</div>
+        <div class="skill-pill"><span class="skill-dot"></span>Time management &amp; multitasking</div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section">
+      <p class="section-label">Work Experience</p>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Chidinma Kitchen</div>
+          <div class="job-meta">
+            <span class="job-year">2022 – 2023</span>
+            <span style="font-size:12px;color:var(--muted)">Abuja</span>
+          </div>
+        </div>
+        <ul class="job-duties">
+          <li>Prepared and cooked meals according to menu standards.</li>
+          <li>Maintained cleanliness and hygiene in the kitchen area.</li>
+          <li>Managed food storage and ensured proper food handling procedures.</li>
+          <li>Assisted in menu planning and food presentation.</li>
+          <li>Monitored kitchen supplies and reported shortages.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Ruthsom Enterprise</div>
+          <div class="job-meta">
+            <span style="font-size:12px;color:var(--muted)">Lagos</span>
+          </div>
+        </div>
+        <ul class="job-duties">
+          <li>Cleaned and maintained guest rooms, bathrooms, and public areas.</li>
+          <li>Changed bed linens, towels, and ensured rooms were properly arranged.</li>
+          <li>Reported maintenance issues to management promptly.</li>
+          <li>Ensured a clean and comfortable environment for guests.</li>
+          <li>Handled laundry and housekeeping supplies.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <p class="section-label">Education</p>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-degree">Nigeria Certificate in Education (NCE)</div>
+          <div class="edu-year">2017 – 2021</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Senior Secondary School Certificate (WAEC)</div>
+          <div class="edu-year">2012 – 2017</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="section">
+      <p class="section-label">Personal Information</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-key">Gender</div>
+          <div class="info-val">Female</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Date of Birth</div>
+          <div class="info-val">8th August, 1998</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">State of Origin</div>
+          <div class="info-val">Kaduna State</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">L.G.A</div>
+          <div class="info-val">Kachia LGA</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Nationality</div>
+          <div class="info-val">Nigerian</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Religion</div>
+          <div class="info-val">Christian</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="section">
+      <p class="section-label">References</p>
+      <div class="refs-grid">
+        <div class="ref-card">
+          <div class="ref-name">Mrs. Rebecca Bawa</div>
+          <div class="ref-phone">08137622670</div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-name">Mr. Lawrence Joseph Bawa</div>
+          <div class="ref-phone">09039456111</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Mercy Dogo &mdash; Hospitality Professional &mdash; Kaduna State, Nigeria
+  </footer>
+
+</body>
+</html>
